@@ -1,0 +1,259 @@
+
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  font-family: 'Inter', 'Roboto', 'Helvetica', 'Arial', sans-serif;
+}
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-container {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Certificate Template Styles */
+.certificate-container {
+  width: 100%;
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.certificate-template {
+  width: 100%;
+  min-height: 600px;
+  background: white;
+  border: 25px solid #1a237e;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  position: relative;
+  font-family: 'Times New Roman', serif;
+}
+
+.certificate-content {
+  padding: 40px;
+  text-align: center;
+  position: relative;
+}
+
+.certificate-header {
+  margin-bottom: 30px;
+}
+
+.certificate-title {
+  font-size: 40px;
+  font-weight: bold;
+  color: #1a237e;
+  letter-spacing: 4px;
+  margin-bottom: 10px;
+}
+
+.certificate-subtitle {
+  font-size: 24px;
+  color: #5c6bc0;
+  margin-bottom: 30px;
+}
+
+.certificate-body {
+  margin: 40px 0;
+}
+
+.certificate-text {
+  font-size: 18px;
+  line-height: 1.8;
+  margin-bottom: 30px;
+}
+
+.certificate-name {
+  font-size: 32px;
+  font-weight: bold;
+  color: #1a237e;
+  margin: 20px 0;
+  text-transform: uppercase;
+}
+
+.certificate-details {
+  font-size: 18px;
+  margin: 20px 0;
+}
+
+.certificate-footer {
+  margin-top: 40px;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+}
+
+.signature-area {
+  text-align: center;
+  margin: 20px 0;
+}
+
+.signature-line {
+  width: 200px;
+  height: 1px;
+  background: #000;
+  margin: 30px auto 5px;
+}
+
+.cert-date {
+  font-style: italic;
+}
+
+/* Animation Keyframes */
+@keyframes float {
+  0% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate(10px, 10px) rotate(180deg);
+  }
+  100% {
+    transform: translate(0, 0) rotate(360deg);
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.fade-in-up {
+  animation: fadeInUp 0.6s ease-out forwards;
+}
+
+.slide-in-left {
+  animation: slideInLeft 0.6s ease-out forwards;
+}
+
+.slide-in-right {
+  animation: slideInRight 0.6s ease-out forwards;
+}
+
+/* Utility Classes */
+.text-center {
+  text-align: center;
+}
+
+.mb-20 {
+  margin-bottom: 20px;
+}
+
+.mb-30 {
+  margin-bottom: 30px;
+}
+
+.mt-20 {
+  margin-top: 20px;
+}
+
+.mt-30 {
+  margin-top: 30px;
+}
+
+.hidden {
+  display: none;
+}
+
+/* Responsive Design */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  .certificate-template, .certificate-template * {
+    visibility: visible;
+  }
+  .certificate-template {
+    position: absolute;
+    left: 0;
+    top: 0;
+    transform: scale(1);
+    box-shadow: none;
+    border: 20px solid #1a237e;
+  }
+}
+
+@media (max-width: 768px) {
+  .certificate-template {
+    border-width: 15px;
+  }
+  
+  .certificate-content {
+    padding: 20px;
+  }
+  
+  .certificate-title {
+    font-size: 28px;
+    letter-spacing: 2px;
+  }
+  
+  .certificate-subtitle {
+    font-size: 18px;
+  }
+  
+  .certificate-name {
+    font-size: 24px;
+  }
+  
+  .certificate-footer {
+    flex-direction: column;
+  }
+  
+  /* Mobile responsive adjustments */
+  .MuiContainer-maxWidthLg {
+    max-width: 100%;
+    padding: 0 16px;
+  }
+  
+  .MuiGrid-item {
+    padding: 8px;
+  }
+  
+  .MuiButton-root {
+    margin: 4px;
+  }
+}
